@@ -45,7 +45,7 @@ namespace AkcentTest.Mocks
             return Task.FromResult(employees);
         }
 
-        public Task<List<StatisticDay>> GetStatistics(DateTime start, DateTime end, int status, bool employed)
+        public Task<List<StatisticDay>> GetStatisticsAsync(DateTime start, DateTime end, int status, bool employed)
         {
             var statistics = new List<StatisticDay>();
 

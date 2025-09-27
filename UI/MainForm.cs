@@ -127,7 +127,7 @@ namespace AkcentTest.UI
             try
             {
                 filterButton.Enabled = false;
-                var stats = await _employeeDataProvider.GetStatistics(
+                var stats = await _employeeDataProvider.GetStatisticsAsync(
                     start: startTimePicker.Value,
                     end: endTimePicker.Value,
                     status: (int)statusPickerStats.SelectedValue,
