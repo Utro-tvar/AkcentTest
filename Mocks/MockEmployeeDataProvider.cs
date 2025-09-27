@@ -55,7 +55,7 @@ namespace AkcentTest.Mocks
                 statistics.Add(new StatisticDay
                 {
                     Day = day,
-                    EmployeeNum = rnd.Next(5, 20)
+                    Number = rnd.Next(5, 20)
                 });
             }
 
