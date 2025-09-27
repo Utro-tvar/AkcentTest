@@ -9,7 +9,7 @@ namespace AkcentTest.Mocks
 {
     internal class MockEmployeeDataProvider : IEmployeeDataProvider
     {
-        public Task<List<EmployeeData>> GetEmployeesAsync(string sortBy = "", int status = 0, int dep = 0, int post = 0, string searchString = "")
+        public Task<List<EmployeeData>> GetEmployeesAsync(int status = 0, int dep = 0, int post = 0, string searchString = "")
         {
             var employees = new List<EmployeeData>
             {
