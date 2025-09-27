@@ -44,8 +44,8 @@
             this.label1 = new System.Windows.Forms.Label();
             this.statusPicker = new System.Windows.Forms.ComboBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.HighlightFiredCheck = new System.Windows.Forms.CheckBox();
-            this.panel2 = new System.Windows.Forms.Panel();
+            this.highlightFiredCheck = new System.Windows.Forms.CheckBox();
+            this.colorPanel = new System.Windows.Forms.Panel();
             this.Stats = new System.Windows.Forms.TabPage();
             this.statsTable = new System.Windows.Forms.DataGridView();
             this.panel3 = new System.Windows.Forms.Panel();
@@ -112,6 +112,8 @@
             this.workersTable.RowHeadersVisible = false;
             this.workersTable.Size = new System.Drawing.Size(529, 498);
             this.workersTable.TabIndex = 1;
+            this.workersTable.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.WorkersTable_CellFormatting);
+            this.workersTable.SelectionChanged += new System.EventHandler(this.Table_SelectionChanged);
             // 
             // panel1
             // 
@@ -233,8 +235,8 @@
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.HighlightFiredCheck);
-            this.groupBox1.Controls.Add(this.panel2);
+            this.groupBox1.Controls.Add(this.highlightFiredCheck);
+            this.groupBox1.Controls.Add(this.colorPanel);
             this.groupBox1.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.groupBox1.Location = new System.Drawing.Point(4, 333);
             this.groupBox1.Name = "groupBox1";
@@ -243,23 +245,24 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Легенда";
             // 
-            // HighlightFiredCheck
+            // highlightFiredCheck
             // 
-            this.HighlightFiredCheck.AutoSize = true;
-            this.HighlightFiredCheck.Location = new System.Drawing.Point(65, 29);
-            this.HighlightFiredCheck.Name = "HighlightFiredCheck";
-            this.HighlightFiredCheck.Size = new System.Drawing.Size(64, 17);
-            this.HighlightFiredCheck.TabIndex = 2;
-            this.HighlightFiredCheck.Text = "Уволен";
-            this.HighlightFiredCheck.UseVisualStyleBackColor = true;
+            this.highlightFiredCheck.AutoSize = true;
+            this.highlightFiredCheck.Location = new System.Drawing.Point(65, 29);
+            this.highlightFiredCheck.Name = "highlightFiredCheck";
+            this.highlightFiredCheck.Size = new System.Drawing.Size(64, 17);
+            this.highlightFiredCheck.TabIndex = 2;
+            this.highlightFiredCheck.Text = "Уволен";
+            this.highlightFiredCheck.UseVisualStyleBackColor = true;
+            this.highlightFiredCheck.CheckedChanged += new System.EventHandler(this.HighlightFiredCheck_CheckedChanged);
             // 
-            // panel2
+            // colorPanel
             // 
-            this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.panel2.Location = new System.Drawing.Point(8, 26);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(50, 22);
-            this.panel2.TabIndex = 0;
+            this.colorPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.colorPanel.Location = new System.Drawing.Point(8, 26);
+            this.colorPanel.Name = "colorPanel";
+            this.colorPanel.Size = new System.Drawing.Size(50, 22);
+            this.colorPanel.TabIndex = 0;
             // 
             // Stats
             // 
@@ -273,7 +276,7 @@
             this.Stats.Text = "Статистика";
             this.Stats.UseVisualStyleBackColor = true;
             // 
-            // StatsTable
+            // statsTable
             // 
             this.statsTable.AllowUserToAddRows = false;
             this.statsTable.AllowUserToDeleteRows = false;
@@ -283,12 +286,13 @@
             this.statsTable.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.statsTable.Dock = System.Windows.Forms.DockStyle.Fill;
             this.statsTable.Location = new System.Drawing.Point(3, 3);
-            this.statsTable.Name = "StatsTable";
+            this.statsTable.Name = "statsTable";
             this.statsTable.ReadOnly = true;
             this.statsTable.RowHeadersVisible = false;
             this.statsTable.ShowRowErrors = false;
             this.statsTable.Size = new System.Drawing.Size(549, 498);
             this.statsTable.TabIndex = 3;
+            this.statsTable.SelectionChanged += new System.EventHandler(this.Table_SelectionChanged);
             // 
             // panel3
             // 
@@ -326,14 +330,14 @@
             this.Show.UseVisualStyleBackColor = true;
             this.Show.Click += new System.EventHandler(this.Show_Click);
             // 
-            // HiredPicker
+            // hiredPicker
             // 
             this.hiredPicker.FormattingEnabled = true;
             this.hiredPicker.Items.AddRange(new object[] {
             "Нанятые",
             "Уволенные"});
             this.hiredPicker.Location = new System.Drawing.Point(76, 126);
-            this.hiredPicker.Name = "HiredPicker";
+            this.hiredPicker.Name = "hiredPicker";
             this.hiredPicker.Size = new System.Drawing.Size(121, 21);
             this.hiredPicker.TabIndex = 4;
             // 
@@ -377,18 +381,18 @@
             this.groupBox4.TabStop = false;
             this.groupBox4.Text = "Период";
             // 
-            // EndTimePicker
+            // endTimePicker
             // 
             this.endTimePicker.Location = new System.Drawing.Point(36, 45);
-            this.endTimePicker.Name = "EndTimePicker";
+            this.endTimePicker.Name = "endTimePicker";
             this.endTimePicker.Size = new System.Drawing.Size(200, 20);
             this.endTimePicker.TabIndex = 3;
             this.endTimePicker.Value = new System.DateTime(2100, 1, 1, 0, 0, 0, 0);
             // 
-            // StartTimePicker
+            // startTimePicker
             // 
             this.startTimePicker.Location = new System.Drawing.Point(36, 19);
-            this.startTimePicker.Name = "StartTimePicker";
+            this.startTimePicker.Name = "startTimePicker";
             this.startTimePicker.Size = new System.Drawing.Size(200, 20);
             this.startTimePicker.TabIndex = 2;
             this.startTimePicker.Value = new System.DateTime(1900, 1, 1, 0, 0, 0, 0);
@@ -459,8 +463,8 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.ComboBox postPicker;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.CheckBox HighlightFiredCheck;
+        private System.Windows.Forms.Panel colorPanel;
+        private System.Windows.Forms.CheckBox highlightFiredCheck;
         private System.Windows.Forms.GroupBox groupBox3;
         private System.Windows.Forms.GroupBox groupBox4;
         private System.Windows.Forms.DateTimePicker endTimePicker;

@@ -1,14 +1,17 @@
 ﻿using AkcentTest.Application;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Windows.Forms;
 
 namespace AkcentTest.UI
 {
     public partial class MainForm : Form
     {
-        private ILookupDataProvider _lookupDataProvider;
-        private IEmployeeDataProvider _employeeDataProvider;
+        private readonly ILookupDataProvider _lookupDataProvider;
+        private readonly IEmployeeDataProvider _employeeDataProvider;
+
+        private int _firedColumnIndex;
 
         public MainForm(ILookupDataProvider lookupDataProvider, IEmployeeDataProvider employeeDataProvider)
         {
@@ -16,6 +19,34 @@ namespace AkcentTest.UI
             _employeeDataProvider = employeeDataProvider;
 
             InitializeComponent();
+        }
+
+        private DataTable CreateWorkersTable(List<EmployeeData> employees)
+        {
+            DataTable table = new DataTable();
+
+            table.Columns.Add("ФИО", typeof(string));
+            table.Columns.Add("Статус", typeof(string));
+            table.Columns.Add("Отдел", typeof(string));
+            table.Columns.Add("Должность", typeof(string));
+            table.Columns.Add("Дата найма", typeof(DateTime));
+            var firedColumn = table.Columns.Add("Дата увольнения", typeof(DateTime));
+            _firedColumnIndex = firedColumn.Ordinal;
+
+            foreach (EmployeeData employee in employees)
+            {
+                var row = new object[] {
+                    employee.Name,
+                    employee.Status,
+                    employee.Department,
+                    employee.Post,
+                    employee.DateEmploy,
+                    employee.DateUnemploy,
+                };
+                table.Rows.Add(row);
+            }
+
+            return table;
         }
 
         private void ConfigureComboBox(ComboBox comboBox, List<NamedId> values)
@@ -39,10 +70,14 @@ namespace AkcentTest.UI
                 {
                     new NamedId { Id = 0, Name = "Нанят" },
                     new NamedId { Id = 1, Name = "Уволен" }
-                }
-                );
+                });
 
-            workersTable.DataSource = await _employeeDataProvider.GetEmployeesAsync();
+            var employees = await _employeeDataProvider.GetEmployeesAsync();
+            workersTable.DataSource = CreateWorkersTable(employees);
+            foreach (DataGridViewColumn column in workersTable.Columns)
+            {
+                column.SortMode = DataGridViewColumnSortMode.Automatic;
+            }
         }
 
         private async void FilterButton_Click(object sender, EventArgs e)
@@ -51,13 +86,12 @@ namespace AkcentTest.UI
             {
                 filterButton.Enabled = false;
                 var persons = await _employeeDataProvider.GetEmployeesAsync(
-                    sortBy: "",
                     status: (int)statusPicker.SelectedValue,
                     dep: (int)depPicker.SelectedValue,
                     post: (int)postPicker.SelectedValue,
                     searchString: searchField.Text);
 
-                workersTable.DataSource = persons;
+                workersTable.DataSource = CreateWorkersTable(persons);
             }
             catch (Exception ex)
             {
@@ -76,7 +110,7 @@ namespace AkcentTest.UI
                 filterButton.Enabled = false;
                 var persons = await _employeeDataProvider.GetEmployeesAsync();
 
-                workersTable.DataSource = persons;
+                workersTable.DataSource = CreateWorkersTable(persons);
             }
             catch (Exception ex)
             {
@@ -109,6 +143,48 @@ namespace AkcentTest.UI
             {
                 filterButton.Enabled = true;
             }
+        }
+
+        private void HighlightFiredCheck_CheckedChanged(object sender, EventArgs e)
+        {
+            if (highlightFiredCheck.Checked)
+            {
+                for (int i = 0; i < workersTable.Rows.Count; i++)
+                {
+                    if ((DateTime)workersTable.Rows[i].Cells[_firedColumnIndex].Value != DateTime.MinValue)
+                    {
+                        workersTable.Rows[i].Cells[0].Style.BackColor = colorPanel.BackColor;
+                    }
+                }
+            }
+            else
+            {
+                foreach (DataGridViewRow row in workersTable.Rows)
+                {
+                    row.Cells[0].Style.BackColor = row.Cells[1].Style.BackColor;
+                }
+            }
+        }
+
+        private void WorkersTable_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (!highlightFiredCheck.Checked)
+            {
+                return;
+            }
+
+            if (e.ColumnIndex == 0)
+            {
+                if ((DateTime)workersTable.Rows[e.RowIndex].Cells[_firedColumnIndex].Value != DateTime.MinValue)
+                {
+                    e.CellStyle.BackColor = colorPanel.BackColor;
+                }
+            }
+        }
+
+        private void Table_SelectionChanged(object sender, EventArgs e)
+        {
+            ((DataGridView)sender)?.ClearSelection();
         }
     }
 }
