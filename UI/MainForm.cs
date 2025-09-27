@@ -107,7 +107,7 @@ namespace AkcentTest.UI
         {
             try
             {
-                filterButton.Enabled = false;
+                canselButton.Enabled = false;
                 var persons = await _employeeDataProvider.GetEmployeesAsync();
 
                 workersTable.DataSource = CreateWorkersTable(persons);
@@ -118,7 +118,7 @@ namespace AkcentTest.UI
             }
             finally
             {
-                filterButton.Enabled = true;
+                canselButton.Enabled = true;
             }
         }
 
@@ -126,7 +126,7 @@ namespace AkcentTest.UI
         {
             try
             {
-                filterButton.Enabled = false;
+                showButton.Enabled = false;
                 var stats = await _employeeDataProvider.GetStatisticsAsync(
                     start: startTimePicker.Value,
                     end: endTimePicker.Value,
@@ -141,7 +141,7 @@ namespace AkcentTest.UI
             }
             finally
             {
-                filterButton.Enabled = true;
+                showButton.Enabled = true;
             }
         }
 

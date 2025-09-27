@@ -34,7 +34,7 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.searchField = new System.Windows.Forms.TextBox();
-            this.CanselButton = new System.Windows.Forms.Button();
+            this.canselButton = new System.Windows.Forms.Button();
             this.filterButton = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
@@ -50,7 +50,7 @@
             this.statsTable = new System.Windows.Forms.DataGridView();
             this.panel3 = new System.Windows.Forms.Panel();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
-            this.Show = new System.Windows.Forms.Button();
+            this.showButton = new System.Windows.Forms.Button();
             this.hiredPicker = new System.Windows.Forms.ComboBox();
             this.label8 = new System.Windows.Forms.Label();
             this.statusPickerStats = new System.Windows.Forms.ComboBox();
@@ -129,7 +129,7 @@
             // groupBox2
             // 
             this.groupBox2.Controls.Add(this.searchField);
-            this.groupBox2.Controls.Add(this.CanselButton);
+            this.groupBox2.Controls.Add(this.canselButton);
             this.groupBox2.Controls.Add(this.filterButton);
             this.groupBox2.Controls.Add(this.label4);
             this.groupBox2.Controls.Add(this.label3);
@@ -153,15 +153,15 @@
             this.searchField.Size = new System.Drawing.Size(130, 20);
             this.searchField.TabIndex = 9;
             // 
-            // CanselButton
+            // canselButton
             // 
-            this.CanselButton.Location = new System.Drawing.Point(121, 152);
-            this.CanselButton.Name = "CanselButton";
-            this.CanselButton.Size = new System.Drawing.Size(75, 23);
-            this.CanselButton.TabIndex = 8;
-            this.CanselButton.Text = "Сбросить";
-            this.CanselButton.UseVisualStyleBackColor = true;
-            this.CanselButton.Click += new System.EventHandler(this.CanselButton_Click);
+            this.canselButton.Location = new System.Drawing.Point(121, 152);
+            this.canselButton.Name = "canselButton";
+            this.canselButton.Size = new System.Drawing.Size(75, 23);
+            this.canselButton.TabIndex = 8;
+            this.canselButton.Text = "Сбросить";
+            this.canselButton.UseVisualStyleBackColor = true;
+            this.canselButton.Click += new System.EventHandler(this.CanselButton_Click);
             // 
             // filterButton
             // 
@@ -306,7 +306,7 @@
             // 
             // groupBox3
             // 
-            this.groupBox3.Controls.Add(this.Show);
+            this.groupBox3.Controls.Add(this.showButton);
             this.groupBox3.Controls.Add(this.hiredPicker);
             this.groupBox3.Controls.Add(this.label8);
             this.groupBox3.Controls.Add(this.statusPickerStats);
@@ -320,15 +320,15 @@
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Опции";
             // 
-            // Show
+            // showButton
             // 
-            this.Show.Location = new System.Drawing.Point(12, 170);
-            this.Show.Name = "Show";
-            this.Show.Size = new System.Drawing.Size(75, 23);
-            this.Show.TabIndex = 5;
-            this.Show.Text = "Показать";
-            this.Show.UseVisualStyleBackColor = true;
-            this.Show.Click += new System.EventHandler(this.Show_Click);
+            this.showButton.Location = new System.Drawing.Point(12, 170);
+            this.showButton.Name = "showButton";
+            this.showButton.Size = new System.Drawing.Size(75, 23);
+            this.showButton.TabIndex = 5;
+            this.showButton.Text = "Показать";
+            this.showButton.UseVisualStyleBackColor = true;
+            this.showButton.Click += new System.EventHandler(this.Show_Click);
             // 
             // hiredPicker
             // 
@@ -458,7 +458,7 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.ComboBox statusPicker;
         private System.Windows.Forms.TextBox searchField;
-        private System.Windows.Forms.Button CanselButton;
+        private System.Windows.Forms.Button canselButton;
         private System.Windows.Forms.Button filterButton;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
@@ -473,7 +473,7 @@
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.ComboBox statusPickerStats;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Button Show;
+        private System.Windows.Forms.Button showButton;
         private System.Windows.Forms.ComboBox hiredPicker;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.DataGridView statsTable;
