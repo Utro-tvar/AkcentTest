@@ -59,10 +59,18 @@ namespace AkcentTest.UI
 
         private async void MainForm_Load(object sender, EventArgs e)
         {
-            ConfigureComboBox(statusPickerStats, _lookupDataProvider.GetStatuses());
-            ConfigureComboBox(statusPicker, _lookupDataProvider.GetStatuses());
-            ConfigureComboBox(depPicker, _lookupDataProvider.GetDeps());
-            ConfigureComboBox(postPicker, _lookupDataProvider.GetPosts());
+            try
+            {
+                ConfigureComboBox(statusPickerStats, _lookupDataProvider.GetStatuses());
+                ConfigureComboBox(statusPicker, _lookupDataProvider.GetStatuses());
+                ConfigureComboBox(depPicker, _lookupDataProvider.GetDeps());
+                ConfigureComboBox(postPicker, _lookupDataProvider.GetPosts());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка при конфигурации: " + ex.Message);
+                Close();
+            }
 
             ConfigureComboBox(
                 hiredPicker,
