@@ -8,7 +8,7 @@ namespace AkcentTest.Application
         public string Status { get; set; }
         public string Department { get; set; }
         public string Post { get; set; }
-        public DateTime DateEmploy { get; set; }
-        public DateTime DateUnemploy { get; set; }
+        public DateTime? DateEmploy { get; set; }
+        public DateTime? DateUnemploy { get; set; }
     }
 }
