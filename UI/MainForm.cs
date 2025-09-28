@@ -68,8 +68,8 @@ namespace AkcentTest.UI
                 hiredPicker,
                 new List<NamedId>
                 {
-                    new NamedId { Id = 0, Name = "Нанят" },
-                    new NamedId { Id = 1, Name = "Уволен" }
+                    new NamedId { Id = 0, Name = "Уволен" },
+                    new NamedId { Id = 1, Name = "Нанят" },
                 });
 
             var employees = await _employeeDataProvider.GetEmployeesAsync();
@@ -108,6 +108,10 @@ namespace AkcentTest.UI
             try
             {
                 canselButton.Enabled = false;
+                statusPicker.SelectedIndex = 0;
+                depPicker.SelectedIndex = 0;
+                postPicker.SelectedIndex = 0;
+                searchField.Text = "";
                 var persons = await _employeeDataProvider.GetEmployeesAsync();
 
                 workersTable.DataSource = CreateWorkersTable(persons);
@@ -145,13 +149,19 @@ namespace AkcentTest.UI
             }
         }
 
+        private bool CheckFired(DataGridViewRow row)
+        {
+            return row.Cells[_firedColumnIndex].Value is DateTime time
+                && time != DateTime.MinValue;
+        }
+
         private void HighlightFiredCheck_CheckedChanged(object sender, EventArgs e)
         {
             if (highlightFiredCheck.Checked)
             {
                 for (int i = 0; i < workersTable.Rows.Count; i++)
                 {
-                    if ((DateTime)workersTable.Rows[i].Cells[_firedColumnIndex].Value != DateTime.MinValue)
+                    if (CheckFired(workersTable.Rows[i]))
                     {
                         workersTable.Rows[i].Cells[0].Style.BackColor = colorPanel.BackColor;
                     }
@@ -175,7 +185,7 @@ namespace AkcentTest.UI
 
             if (e.ColumnIndex == 0)
             {
-                if ((DateTime)workersTable.Rows[e.RowIndex].Cells[_firedColumnIndex].Value != DateTime.MinValue)
+                if (CheckFired(workersTable.Rows[e.RowIndex]))
                 {
                     e.CellStyle.BackColor = colorPanel.BackColor;
                 }
