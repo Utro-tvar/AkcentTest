@@ -6,18 +6,18 @@ GO
 CREATE OR ALTER PROCEDURE [dbo].sp_GetStats
 	@StartDate DATE = '1900-01-01',
 	@EndDate DATE = '2100-01-01',
-	@StatusId INT = NULL,
+	@StatusId INT = 0,
 	@Employed BIT
 AS
 BEGIN
 	WITH StatisticsCTE AS 
 	(
 		SELECT 
-			CASE WHEN @Employed = 1 THEN CAST(p.date_employ AS DATE) ELSE CAST(p.date_uneploy AS DATE) END as [day],
-			COUNT(*) as [number]
+			CASE WHEN @Employed = 1 THEN CAST(p.date_employ AS DATE) ELSE CAST(p.date_uneploy AS DATE) END as [Day],
+			COUNT(*) as [Number]
 		FROM [dbo].[persons] p
 		WHERE
-			(@StatusId IS NULL OR p.[status] = @StatusId) AND
+			(@StatusId = 0 OR p.[status] = @StatusId) AND
 			((CASE WHEN @Employed = 1 THEN p.date_employ ELSE p.date_uneploy END) BETWEEN @StartDate AND DATEADD(DAY, 1, @EndDate))
 		GROUP BY
 			CASE WHEN @Employed = 1 THEN CAST(p.date_employ AS DATE) ELSE CAST(p.date_uneploy AS DATE) END
