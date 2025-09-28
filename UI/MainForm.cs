@@ -157,38 +157,23 @@ namespace AkcentTest.UI
 
         private void HighlightFiredCheck_CheckedChanged(object sender, EventArgs e)
         {
-            if (highlightFiredCheck.Checked)
-            {
-                for (int i = 0; i < workersTable.Rows.Count; i++)
-                {
-                    if (CheckFired(workersTable.Rows[i]))
-                    {
-                        workersTable.Rows[i].Cells[0].Style.BackColor = colorPanel.BackColor;
-                    }
-                }
-            }
-            else
-            {
-                foreach (DataGridViewRow row in workersTable.Rows)
-                {
-                    row.Cells[0].Style.BackColor = row.Cells[1].Style.BackColor;
-                }
-            }
+            workersTable.InvalidateColumn(0);
         }
 
         private void WorkersTable_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
-            if (!highlightFiredCheck.Checked)
-            {
-                return;
-            }
-
             if (e.ColumnIndex == 0)
             {
-                if (CheckFired(workersTable.Rows[e.RowIndex]))
+                if (highlightFiredCheck.Checked && CheckFired(workersTable.Rows[e.RowIndex]))
                 {
-                    e.CellStyle.BackColor = colorPanel.BackColor;
+                    workersTable.Rows[e.RowIndex].Cells[e.ColumnIndex].Style.BackColor = colorPanel.BackColor;
                 }
+                else
+                {
+                    workersTable.Rows[e.RowIndex].Cells[e.ColumnIndex].Style.BackColor = 
+                        workersTable.Columns[0].DefaultCellStyle.BackColor;
+                }
+                e.FormattingApplied = true;
             }
         }
 
